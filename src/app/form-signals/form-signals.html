@@ -1,0 +1,105 @@
+<div class="min-h-screen bg-linear-to-br from-gray-900 via-gray-800 to-gray-900 py-12 px-4 sm:px-6 lg:px-8">
+    <form class="max-w-xl mx-auto p-6 bg-white dark:bg-gray-900 rounded-lg shadow-md" novalidate aria-labelledby="form-title" (submit)="onSubmit($event)">
+    <h2 id="form-title" class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Formulario</h2>
+
+    <!-- Nombre (texto) -->
+    <div class="mb-4">
+        <label for="nombre" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Nombre</label>
+        <input
+            id="nombre"   
+            type="text"
+            [field]="FormSubmitted.name"
+            aria-required="true"
+            placeholder="Tu nombre"
+            class="block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        @if ( isFieldInvalid('name') ) {
+            <p class="text-sm text-red-400 font-medium flex items-center gap-1">
+              <error-icon />
+              @for (error of FormSubmitted.name().errors(); track $index) {
+              <span>{{ error.message }}</span>
+              }
+            </p>
+        }
+         </div>
+
+    <!-- Descripción (texto) -->
+    <div class="mb-4">
+        <label for="descripcion" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Descripción</label>
+        <input
+            id="descripcion"
+            type="text"
+            [field]="FormSubmitted.description"
+            placeholder="Breve descripción"
+            class="block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            aria-describedby="descripcion-hint"
+        />
+        @if ( isFieldInvalid('description') ) {
+            <p class="text-sm text-red-400 font-medium flex items-center gap-1">
+              <error-icon />
+              @for (error of FormSubmitted.description().errors(); track $index) {
+              <span>{{ error.message }}</span>
+              }
+            </p>
+        }
+    </div>
+
+    <!-- Edad (número) -->
+    <div class="mb-4">
+        <label for="edad" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Edad</label>
+        <input
+            id="edad"
+            type="number"
+            inputmode="numeric"
+            [field]="FormSubmitted.age"
+            aria-required="true"
+            placeholder="Ej. 30"
+            class="block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            aria-describedby="edad-hint"
+        />
+        @if ( isFieldInvalid('age') ) {
+            <p class="text-sm text-red-400 font-medium flex items-center gap-1">
+              <error-icon />
+              @for (error of FormSubmitted.age().errors(); track $index) {
+              <span>{{ error.message }}</span>
+              }
+            </p>
+        }
+    </div>
+
+    <!-- Cantidad (número) -->
+    <div class="mb-6">
+        <label for="cantidad" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Cantidad</label>
+        <input
+            id="cantidad"
+            [field]="FormSubmitted.quantity"
+            type="number"
+            inputmode="numeric"
+            step="1"
+            placeholder="Cantidad"
+            class="block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            aria-describedby="cantidad-hint"
+        />
+        @if ( isFieldInvalid('quantity') ) {
+            <p class="text-sm text-red-400 font-medium flex items-center gap-1">
+              <error-icon />
+              @for (error of FormSubmitted.quantity().errors(); track $index) {
+              <span>{{ error.message }}</span>
+              }
+            </p>
+        }
+         </div>
+
+    <div class="flex items-center justify-between">
+        <button type="submit" class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 focus:bg-indigo-700 text-white text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            Enviar
+        </button>
+        <button type="reset" class="ml-3 px-3 py-2 text-sm text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            Limpiar
+        </button>
+    </div>
+</form>
+<pre>
+{{ FormSubmitted().value() | json }}
+</pre>
+</div>
